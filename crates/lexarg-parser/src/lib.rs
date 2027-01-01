@@ -341,6 +341,7 @@ where
 {
     #[inline]
     fn get(&self, index: usize) -> Option<&OsStr> {
+        #[allow(clippy::unnecessary_as_slice)] // avoid recursion
         self.as_slice().get(index).map(|s| s.as_ref())
     }
 
